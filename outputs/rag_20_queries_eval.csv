@@ -8,7 +8,7 @@ Required Controls Checklist (cited from retrieved cases):
   [ ] lockout-tagout of crane bridge  (cited in summary_nr: 220910020)
   [ ] lack of guarding or failure to maintain safe distance from moving parts  (cited in summary_nr: 220827372)
 
-Retrieved Historical OSHA Cases:
+Retrieved Historical OSHA Cases:              
   1. summary_nr=220860423 | severity=Fatal | similarity=0.437 (dist=0.563)
      cause=The crane tipped over as the load was swung beyond the mast cap and pinned the employee. | equipment=Crane | missing_control=Adherence to load charts and safe operating radius limits
      excerpt: At 8:30 a.m. on June 13, 2016, an employee was operating a crane as it attempted to lift a 120 pound girder. As the load was swung beyond the mast cap, the crane tipped over and...
@@ -20,7 +20,7 @@ Retrieved Historical OSHA Cases:
      excerpt: At 8:30 a.m. on February 2, 2016, an employee was assigned as the oiler for a Manitowoc model 888 crane. As steel was being moved, the employee was caught by a moving part of th..."
 2,Roofing shingle installation on a steep two-story residential roof,3,True,0.5119,0.4881,Relevant,Directly retrieved residential roof fall cases and fall-protection harness controls.,3,220894364,Fatal,fall from elevation,harness,tie off the safety harness,220894364; 220788699; 220806103,tie off the safety harness; fall protection harness; Fall protection,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Roofing shingle installation on a steep two-story residential roof
-Matched Cases: 3 (Fatal: 3/3, distance <= 0.65)
+Matched Cases: 3 (Fatal: 3/3, distance <= 0.65)                            
 
 Required Controls Checklist (cited from retrieved cases):
   [ ] tie off the safety harness  (cited in summary_nr: 220894364)

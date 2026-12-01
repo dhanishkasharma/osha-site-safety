@@ -1,5 +1,6 @@
 ﻿__pycache__/
 *.pyc
+*.pptx
 .env
 .DS_Store
 data/chroma_db/
