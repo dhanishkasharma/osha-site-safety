@@ -1,5 +1,5 @@
-query_id,query,matched_count,within_threshold,best_similarity,best_distance,fatal_count,top1_summary_nr,top1_severity,top1_cause,top1_equipment,top1_missing_control,retrieved_summary_nrs,consolidated_controls,warning_text
-1,Shuttering for a bridge pier at 8 m height with a crane working nearby,3,True,0.4375,0.5625,3,220860423,Fatal,The crane tipped over as the load was swung beyond the mast cap and pinned the employee.,Crane,Adherence to load charts and safe operating radius limits,220860423; 220910020; 220827372,Adherence to load charts and safe operating radius limits; lockout-tagout of crane bridge; lack of guarding or failure to maintain safe distance from moving parts,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+query_id,query,matched_count,within_threshold,best_similarity,best_distance,relevance_judgment,notes,fatal_count,top1_summary_nr,top1_severity,top1_cause,top1_equipment,top1_missing_control,retrieved_summary_nrs,consolidated_controls,warning_text
+1,Shuttering for a bridge pier at 8 m height with a crane working nearby,3,True,0.4375,0.5625,Partially Relevant,Matched crane tip-over and swing-radius controls (220860423/220910020/220827372); missed 8m shuttering fall due to 'shuttering' vs 'formwork' terminology.,3,220860423,Fatal,The crane tipped over as the load was swung beyond the mast cap and pinned the employee.,Crane,Adherence to load charts and safe operating radius limits,220860423; 220910020; 220827372,Adherence to load charts and safe operating radius limits; lockout-tagout of crane bridge; lack of guarding or failure to maintain safe distance from moving parts,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Shuttering for a bridge pier at 8 m height with a crane working nearby
 Matched Cases: 3 (Fatal: 3/3, distance <= 0.65)
 
@@ -18,7 +18,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220827372 | severity=Fatal | similarity=0.431 (dist=0.569)
      cause=caught by a moving part of the crane's superstructure | equipment=Manitowoc model 888 crane | missing_control=lack of guarding or failure to maintain safe distance from moving parts
      excerpt: At 8:30 a.m. on February 2, 2016, an employee was assigned as the oiler for a Manitowoc model 888 crane. As steel was being moved, the employee was caught by a moving part of th..."
-2,Roofing shingle installation on a steep two-story residential roof,3,True,0.5119,0.4881,3,220894364,Fatal,fall from elevation,harness,tie off the safety harness,220894364; 220788699; 220806103,tie off the safety harness; fall protection harness; Fall protection,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+2,Roofing shingle installation on a steep two-story residential roof,3,True,0.5119,0.4881,Relevant,Directly retrieved residential roof fall cases and fall-protection harness controls.,3,220894364,Fatal,fall from elevation,harness,tie off the safety harness,220894364; 220788699; 220806103,tie off the safety harness; fall protection harness; Fall protection,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Roofing shingle installation on a steep two-story residential roof
 Matched Cases: 3 (Fatal: 3/3, distance <= 0.65)
 
@@ -37,7 +37,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220806103 | severity=Fatal | similarity=0.433 (dist=0.567)
      cause=Fell through roof opening | equipment=Corrugated steel roofing sheets | missing_control=Fall protection
      excerpt: At 6:00 p.m. on October 24, 2015, two employees was removing and installing metal roof sheets on a structural steel building. Employee #1 and a coworker were working together on..."
-3,Deep trench excavation for sewer pipe near underground utility lines,3,True,0.5799,0.4201,3,220821169,Fatal,Trench collapse and struck by excavator bucket,Excavator and trench box,"Shoring, sloping, or trench box usage",220821169; 220830038; 220801393,"Shoring, sloping, or trench box usage; Trench shoring or sloping","=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+3,Deep trench excavation for sewer pipe near underground utility lines,3,True,0.5799,0.4201,Relevant,Exact trench collapse near utility lines (220821169/220830038) with shoring/sloping/trench-box controls.,3,220821169,Fatal,Trench collapse and struck by excavator bucket,Excavator and trench box,"Shoring, sloping, or trench box usage",220821169; 220830038; 220801393,"Shoring, sloping, or trench box usage; Trench shoring or sloping","=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Deep trench excavation for sewer pipe near underground utility lines
 Matched Cases: 3 (Fatal: 3/3, distance <= 0.65)
 
@@ -55,7 +55,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220801393 | severity=Fatal | similarity=0.572 (dist=0.428)
      cause=trench sidewall cave-in | equipment=corrugated storm sewer pipe | missing_control=trench shoring or sloping
      excerpt: At 2:50 p.m. on October 6, 2015, an employee was working in a 9 ft 6 in deep by 4 ft wide trench. While setting a 24 in corrugated storm sewer pipe, the sidewall caved in buryin..."
-4,Erecting and planking tubular steel scaffolding at 20 feet,3,True,0.5666,0.4334,2,220922827,Fatal,fall from scaffold,tubular welded frame scaffold,proper ladder or fall protection,220922827; 220941314; 220927107,proper ladder or fall protection; Scaffold inspection and secure planking; Fall protection and secured planks,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+4,Erecting and planking tubular steel scaffolding at 20 feet,3,True,0.5666,0.4334,Relevant,"Exact tubular scaffold fall cases with scaffold inspection, secure planking, and fall-arrest controls.",2,220922827,Fatal,fall from scaffold,tubular welded frame scaffold,proper ladder or fall protection,220922827; 220941314; 220927107,proper ladder or fall protection; Scaffold inspection and secure planking; Fall protection and secured planks,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Erecting and planking tubular steel scaffolding at 20 feet
 Matched Cases: 3 (Fatal: 2/3, distance <= 0.65)
 
@@ -74,7 +74,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220927107 | severity=Fatal | similarity=0.556 (dist=0.444)
      cause=Fall from scaffolding planks | equipment=Scaffold system | missing_control=Fall protection and secured planks
      excerpt: At 7:57 a.m. on January 31, 2017, an employee was walking to the sixth floor balcony where he was going to apply waterproofing. The area consisted of balconies where a scaffold..."
-5,Rigging and hoisting steel I-beams with a mobile crane near overhead power lines,3,True,0.5089,0.4911,2,220794101,Fatal,crane cable made contact with overhead power lines,truck crane,maintaining safe distance from overhead power lines,220794101; 220931307; 220899843,maintaining safe distance from overhead power lines; Overhead power line clearance and training; Maintain safe distance from power lines,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+5,Rigging and hoisting steel I-beams with a mobile crane near overhead power lines,3,True,0.5089,0.4911,Relevant,Exact crane-boom overhead power-line electrocution cases and clearance controls.,2,220794101,Fatal,crane cable made contact with overhead power lines,truck crane,maintaining safe distance from overhead power lines,220794101; 220931307; 220899843,maintaining safe distance from overhead power lines; Overhead power line clearance and training; Maintain safe distance from power lines,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Rigging and hoisting steel I-beams with a mobile crane near overhead power lines
 Matched Cases: 3 (Fatal: 2/3, distance <= 0.65)
 
@@ -93,7 +93,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220899843 | severity=Fatal | similarity=0.478 (dist=0.522)
      cause=Electrocution from power line contact | equipment=Crane and boom cable | missing_control=Maintain safe distance from power lines
      excerpt: On October 12, 2016, an employee was preparing to rig a truss to be lifted. The crane and boom cable came in contact with the over-head power line and the employee was electrocu..."
-6,Troubleshooting an energized 480V electrical distribution panel,3,True,0.499,0.501,1,220975114,Nonfatal,Touched an energized fuse,480-volt electrical panel,electrical personal protective equipment and de-energizing equipment,220975114; 220853113; 220950984,electrical personal protective equipment and de-energizing equipment; Lockout/tagout of electrical power; failure to deenergize and lockout electrical panel,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+6,Troubleshooting an energized 480V electrical distribution panel,3,True,0.499,0.501,Relevant,Exact energized electrical panel/fuse contact cases with LOTO and electrical PPE controls.,1,220975114,Nonfatal,Touched an energized fuse,480-volt electrical panel,electrical personal protective equipment and de-energizing equipment,220975114; 220853113; 220950984,electrical personal protective equipment and de-energizing equipment; Lockout/tagout of electrical power; failure to deenergize and lockout electrical panel,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Troubleshooting an energized 480V electrical distribution panel
 Matched Cases: 3 (Fatal: 1/3, distance <= 0.65)
 
@@ -112,7 +112,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220950984 | severity=Nonfatal | similarity=0.463 (dist=0.537)
      cause=Employee contacted an energized electrical wire | equipment=electrical wire | missing_control=failure to deenergize and lockout electrical panel
      excerpt: At 1:00 p.m. on April 27, 2017, Employee #1 was pulling wire through a conduit from a 4 foot deep manhole that was half filled with water. After pulling the wire out of the manh..."
-7,Welding and torch cutting structural steel inside an enclosed tank,3,True,0.5628,0.4372,3,220913511,Fatal,Asphyxiation due to lack of oxygen displaced by argon gas,Stainless steel tanks,Confined space entry procedure and atmospheric testing,220913511; 220791172; 220790695,Confined space entry procedure and atmospheric testing; gas purging or hot work permit; gas testing and tank purging,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+7,Welding and torch cutting structural steel inside an enclosed tank,3,True,0.5628,0.4372,Relevant,Exact enclosed-tank welding/gas asphyxiation cases with confined-space testing and purging controls.,3,220913511,Fatal,Asphyxiation due to lack of oxygen displaced by argon gas,Stainless steel tanks,Confined space entry procedure and atmospheric testing,220913511; 220791172; 220790695,Confined space entry procedure and atmospheric testing; gas purging or hot work permit; gas testing and tank purging,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Welding and torch cutting structural steel inside an enclosed tank
 Matched Cases: 3 (Fatal: 3/3, distance <= 0.65)
 
@@ -131,7 +131,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220790695 | severity=Fatal | similarity=0.511 (dist=0.489)
      cause=The fuel tank exploded during welding/cutting operations due to flammable liquid vapors. | equipment=MIG welder | missing_control=gas testing and tank purging
      excerpt: At 11:44 a.m. on August 22, 2015, Employee #1 was using a Metal Inert Gas (MIG) welder to repair a leak on a locomotive diesel fuel tank. The tank was an internal component of t..."
-8,Operating a table saw without a blade guard to rip plywood,3,True,0.6352,0.3648,0,220922470,Nonfatal,The saw kicked out of the plywood board.,Saw blade,Anti-kickback device or saw guard.,220922470; 220935472; 220930358,Anti-kickback device or saw guard.; blade guard,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+8,Operating a table saw without a blade guard to rip plywood,3,True,0.6352,0.3648,Relevant,Exact table-saw kickback and unguarded blade injuries with anti-kickback and blade-guard controls.,0,220922470,Nonfatal,The saw kicked out of the plywood board.,Saw blade,Anti-kickback device or saw guard.,220922470; 220935472; 220930358,Anti-kickback device or saw guard.; blade guard,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Operating a table saw without a blade guard to rip plywood
 Matched Cases: 3 (Fatal: 0/3, distance <= 0.65)
 
@@ -149,7 +149,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220930358 | severity=Nonfatal | similarity=0.594 (dist=0.406)
      cause=Hand made contact with the saw blade | equipment=Table saw | missing_control=Blade guard
      excerpt: At 8:30 a.m. on February 4, 2017, Employee #1, employed by a construction subcontractor, was working at a commercial building. He was engaged in the dismantling/demolition of a..."
-9,Working from a scissor lift near an elevated ceiling deck,3,True,0.5841,0.4159,3,220823785,Fatal,Fell from the scissor lift,scissor lift,fall protection or guardrails,220823785; 220919054; 220840235,fall protection or guardrails; Fall protection and remaining within the lift platform; Clearance awareness and restricted movement near overhead obstacles,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+9,Working from a scissor lift near an elevated ceiling deck,3,True,0.5841,0.4159,Relevant,"Exact scissor-lift fall/clearance fatalities with guardrail, fall-protection, and overhead-clearance controls.",3,220823785,Fatal,Fell from the scissor lift,scissor lift,fall protection or guardrails,220823785; 220919054; 220840235,fall protection or guardrails; Fall protection and remaining within the lift platform; Clearance awareness and restricted movement near overhead obstacles,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Working from a scissor lift near an elevated ceiling deck
 Matched Cases: 3 (Fatal: 3/3, distance <= 0.65)
 
@@ -168,7 +168,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220840235 | severity=Fatal | similarity=0.562 (dist=0.438)
      cause=The employee moved the scissor lift platform into an overhead structure. | equipment=Scissor lift platform | missing_control=Clearance awareness and restricted movement near overhead obstacles
      excerpt: At approximately 11:00 a.m. on March 24, 2016, an employee was welding an overhead structure from a scissor lift platform, at the height of approximately 18 feet. When the emplo..."
-10,Demolishing an unbraced brick masonry wall with an excavator,3,True,0.557,0.443,3,220883904,Fatal,Struck by falling masonry block wall,High reach excavator,Exclusion zone / collapse zone safety,220883904; 220912182; 220891378,Exclusion zone / collapse zone safety; proper shoring and structural support; shoring or bracing of the unstable wall,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+10,Demolishing an unbraced brick masonry wall with an excavator,3,True,0.557,0.443,Relevant,Exact masonry wall collapse during demolition with exclusion-zone and wall-bracing/shoring controls.,3,220883904,Fatal,Struck by falling masonry block wall,High reach excavator,Exclusion zone / collapse zone safety,220883904; 220912182; 220891378,Exclusion zone / collapse zone safety; proper shoring and structural support; shoring or bracing of the unstable wall,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Demolishing an unbraced brick masonry wall with an excavator
 Matched Cases: 3 (Fatal: 3/3, distance <= 0.65)
 
@@ -187,7 +187,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220891378 | severity=Fatal | similarity=0.471 (dist=0.529)
      cause=Concrete retaining wall collapse | equipment=wooden staircase and concrete retaining wall | missing_control=shoring or bracing of the unstable wall
      excerpt: At approximately 3:30 p.m. on September 30, 2016, Employee #1 was part of a crew demolishing a wooden staircase. A structure which allowed the staircase to support a 5 foot tall..."
-11,Unloading bundles of rebar from a flatbed trailer using a forklift,3,True,0.6173,0.3827,2,220929103,Fatal,A bundle of rebar slipped from a forklift and struck the employee.,Forklift,Secure load handling and safe positioning,220929103; 220967749; 220837512,Secure load handling and safe positioning; Proper rigging and approved lifting devices; Regular equipment inspection and maintenance,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+11,Unloading bundles of rebar from a flatbed trailer using a forklift,3,True,0.6173,0.3827,Relevant,Exact forklift rebar-bundle slip/struck-by incident with load securement and rigging controls.,2,220929103,Fatal,A bundle of rebar slipped from a forklift and struck the employee.,Forklift,Secure load handling and safe positioning,220929103; 220967749; 220837512,Secure load handling and safe positioning; Proper rigging and approved lifting devices; Regular equipment inspection and maintenance,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Unloading bundles of rebar from a flatbed trailer using a forklift
 Matched Cases: 3 (Fatal: 2/3, distance <= 0.65)
 
@@ -206,7 +206,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220837512 | severity=Fatal | similarity=0.593 (dist=0.407)
      cause=A bolt securing a safety strap sheared off, causing a die to fall. | equipment=Casting press machine | missing_control=Regular equipment inspection and maintenance
      excerpt: At approximately 12:00 p.m. on March 6, 2016, Employee #1, a stick man, and a coworker, manager and fork lift driver, were unloading a 9.5 foot high by 9.2 foot wide by 40 foot..."
-12,Installing skylights on a commercial warehouse metal roof,3,True,0.5767,0.4233,3,220933972,Fatal,Fell through unprotected skylight,Skylight,Fall protection or skylight cover,220933972; 220831887; 220896203,Fall protection or skylight cover; Skylight guard; Skylight guard or fall protection,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+12,Installing skylights on a commercial warehouse metal roof,3,True,0.5767,0.4233,Relevant,Exact roof skylight fall cases with skylight guard/cover and fall-protection controls.,3,220933972,Fatal,Fell through unprotected skylight,Skylight,Fall protection or skylight cover,220933972; 220831887; 220896203,Fall protection or skylight cover; Skylight guard; Skylight guard or fall protection,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Installing skylights on a commercial warehouse metal roof
 Matched Cases: 3 (Fatal: 3/3, distance <= 0.65)
 
@@ -225,7 +225,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220896203 | severity=Fatal | similarity=0.558 (dist=0.442)
      cause=Fall through skylight | equipment=Fiberglass corrugated skylight | missing_control=Skylight guard or fall protection
      excerpt: At 5:18 p.m. on October 14, 2016, an employee was repairing the roof of an old metal building by cleaning, cutting and adding flashing materials, and waterproof sealants. The em..."
-13,Backing a dump truck in a congested highway paving work zone,3,True,0.561,0.439,3,220877765,Fatal,Tripped and run over by vehicle,dump truck,spotter safety training and clear walking path,220877765; 220959696; 220825871,spotter safety training and clear walking path; Backup alarm or spotter,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+13,Backing a dump truck in a congested highway paving work zone,3,True,0.561,0.439,Relevant,Exact backing vehicle/dump-truck work-zone fatalities with spotter and backup-alarm controls.,3,220877765,Fatal,Tripped and run over by vehicle,dump truck,spotter safety training and clear walking path,220877765; 220959696; 220825871,spotter safety training and clear walking path; Backup alarm or spotter,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Backing a dump truck in a congested highway paving work zone
 Matched Cases: 3 (Fatal: 3/3, distance <= 0.65)
 
@@ -243,7 +243,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220825871 | severity=Fatal | similarity=0.530 (dist=0.470)
      cause=Backed over by a dump truck | equipment=Dump truck | missing_control=Backup alarm or spotter
      excerpt: At 12:30 p.m. on January 26, 2016, four employees were walking and surveying a highway lane widening project. One of the employees knelt down to write on a notepad. A dump truck..."
-14,Climbing an extension ladder while carrying roofing materials,3,True,0.6355,0.3645,2,220958482,Fatal,Tripped or slipped while carrying materials on a ladder,Extension ladder,Fall protection or safe material handling,220958482; 220927305; 220960645,Fall protection or safe material handling; Failure to maintain three points of contact or secure materials properly; secured ladder base,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+14,Climbing an extension ladder while carrying roofing materials,3,True,0.6355,0.3645,Relevant,Exact ladder slip while carrying materials with 3-points-of-contact and ladder-securement controls.,2,220958482,Fatal,Tripped or slipped while carrying materials on a ladder,Extension ladder,Fall protection or safe material handling,220958482; 220927305; 220960645,Fall protection or safe material handling; Failure to maintain three points of contact or secure materials properly; secured ladder base,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Climbing an extension ladder while carrying roofing materials
 Matched Cases: 3 (Fatal: 2/3, distance <= 0.65)
 
@@ -262,7 +262,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220960645 | severity=Nonfatal | similarity=0.589 (dist=0.411)
      cause=second ladder's bottom gave way | equipment=aluminum extension ladder | missing_control=secured ladder base
      excerpt: On April 27, 2017, Employee #1 was standing on a 25 foot aluminum extension ladder, removing old wooden siding from the gable area of a garage. As the employee transitioned from..."
-15,Clearing and cutting down storm-damaged trees near power lines,3,True,0.6003,0.3997,3,220855233,Fatal,"The cut limb fell in the wrong direction and contacted power lines, electrocuting the employee.",Tree limb and power lines,Proper rigging or directional control methods,220855233; 220948848; 220828651,Proper rigging or directional control methods; Electrical hazard awareness and insulated tools; Maintain safe distance from power lines,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+15,Clearing and cutting down storm-damaged trees near power lines,3,True,0.6003,0.3997,Relevant,Exact tree-limb contact with overhead power lines and clearance/rigging controls.,3,220855233,Fatal,"The cut limb fell in the wrong direction and contacted power lines, electrocuting the employee.",Tree limb and power lines,Proper rigging or directional control methods,220855233; 220948848; 220828651,Proper rigging or directional control methods; Electrical hazard awareness and insulated tools; Maintain safe distance from power lines,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Clearing and cutting down storm-damaged trees near power lines
 Matched Cases: 3 (Fatal: 3/3, distance <= 0.65)
 
@@ -281,7 +281,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220828651 | severity=Fatal | similarity=0.554 (dist=0.446)
      cause=Electrocution | equipment=Aluminum pole saw | missing_control=Maintain safe distance from power lines
      excerpt: At 9:30 a.m. on February 8, 2016, an employee was more than 20 feet up in a mango tree, pruning the branches with an aluminum pole saw. The aluminum pole saw made contact with t..."
-16,Pouring concrete for elevated bridge deck formwork,3,True,0.3851,0.6149,2,220805030,Fatal,Fall from an elevated deck,deck,fall protection,220805030; 220910483; 220938765,fall protection; Proper structural support and shoring,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+16,Pouring concrete for elevated bridge deck formwork,3,True,0.3851,0.6149,Partially Relevant,"Lowest similarity (0.385, near 0.65 cutoff); captured elevated deck fall & shoring controls but lacked bridge-deck specificity.",2,220805030,Fatal,Fall from an elevated deck,deck,fall protection,220805030; 220910483; 220938765,fall protection; Proper structural support and shoring,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Pouring concrete for elevated bridge deck formwork
 Matched Cases: 3 (Fatal: 2/3, distance <= 0.65)
 
@@ -299,7 +299,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220938765 | severity=Nonfatal | similarity=0.373 (dist=0.627)
      cause=Fell from height while working | equipment=metal deck | missing_control=fall protection
      excerpt: At 2:45 p.m. on February 24, 2017, an employee was working for a firm engaged in commercial and institutional building construction. He was installing a metal deck, when he fell..."
-17,Clearing a jammed rock crusher conveyor belt during operation,3,True,0.5515,0.4485,1,220851083,Fatal,Run over by a reversing wheel loader.,Wheel loader,Functional backup alarm or pedestrian warning,220851083; 220944276; 220923163,Functional backup alarm or pedestrian warning; lockout tagout; Machine lockout during jam clearance,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+17,Clearing a jammed rock crusher conveyor belt during operation,3,True,0.5515,0.4485,Partially Relevant,Top-1 hit wheel-loader run-over near rock crusher; ranks 2-3 hit exact conveyor LOTO & jam-clearance controls.,1,220851083,Fatal,Run over by a reversing wheel loader.,Wheel loader,Functional backup alarm or pedestrian warning,220851083; 220944276; 220923163,Functional backup alarm or pedestrian warning; lockout tagout; Machine lockout during jam clearance,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Clearing a jammed rock crusher conveyor belt during operation
 Matched Cases: 3 (Fatal: 1/3, distance <= 0.65)
 
@@ -318,7 +318,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220923163 | severity=Nonfatal | similarity=0.539 (dist=0.461)
      cause=Log fell back onto the conveyor | equipment=Edger Unscrambler Conveyor | missing_control=Machine lockout during jam clearance
      excerpt: At 11:45 a.m. on January 12, 2017, an employee was attempting to remove a log that was jammed on the energized Edger Unscrambler Conveyor. The log fell back onto the conveyor, t..."
-18,Grinding steel welds with a handheld angle grinder,3,True,0.6448,0.3552,0,220936108,Nonfatal,Angle grinder kicked back,Makita Angle Grinder,guard,220936108; 220941090; 220929707,guard; Proper handling technique or anti-kickback device; Machine guard,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+18,Grinding steel welds with a handheld angle grinder,3,True,0.6448,0.3552,Relevant,Highest similarity (0.645); exact angle-grinder kickback cases with machine-guard controls.,0,220936108,Nonfatal,Angle grinder kicked back,Makita Angle Grinder,guard,220936108; 220941090; 220929707,guard; Proper handling technique or anti-kickback device; Machine guard,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Grinding steel welds with a handheld angle grinder
 Matched Cases: 3 (Fatal: 0/3, distance <= 0.65)
 
@@ -337,7 +337,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220929707 | severity=Nonfatal | similarity=0.462 (dist=0.538)
      cause=Thumb caught between sheet metal and sanding disc | equipment=Circular disc grinder | missing_control=Machine guard
      excerpt: At approximately 8:15 a.m. on January 16, 2017, Employee #1 was grinding sheet metal with a circular disc grinder. His right thumb was caught between the sheet metal and the san..."
-19,Working in a manhole with potential sewer gas accumulation,3,True,0.6248,0.3752,3,220868400,Fatal,Overcome by fumes and falling from a ladder into manhole,ladder and manhole,gas monitoring or respiratory protection,220868400; 220921688; 220967574,gas monitoring or respiratory protection; traffic control or barriers; atmospheric testing and ventilation,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+19,Working in a manhole with potential sewer gas accumulation,3,True,0.6248,0.3752,Relevant,"Exact manhole toxic-fume & ladder fall fatalities with atmospheric testing, ventilation, and respiratory PPE.",3,220868400,Fatal,Overcome by fumes and falling from a ladder into manhole,ladder and manhole,gas monitoring or respiratory protection,220868400; 220921688; 220967574,gas monitoring or respiratory protection; traffic control or barriers; atmospheric testing and ventilation,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Working in a manhole with potential sewer gas accumulation
 Matched Cases: 3 (Fatal: 3/3, distance <= 0.65)
 
@@ -356,7 +356,7 @@ Retrieved Historical OSHA Cases:
   3. summary_nr=220967574 | severity=Fatal | similarity=0.585 (dist=0.415)
      cause=The employee was overcome by toxic gases inside the manhole. | equipment=ladder | missing_control=atmospheric testing and ventilation
      excerpt: At 8:30 a.m. on January 16, 2017, an employee was descending a ladder into a manhole to repair a leaking pipe. The employee was overcome by gasses inside the manhole and was asp..."
-20,Operating a pneumatic nail gun for residential wall framing,3,True,0.5857,0.4143,0,220953491,Nonfatal,A framing nail ricocheted off another nail or metal hanger,Hitachi pneumatic nail gun,Safety glasses or face shield,220953491; 220948699; 220956643,Safety glasses or face shield; Accidental discharge protection; Proper tool maintenance and personal protective equipment,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
+20,Operating a pneumatic nail gun for residential wall framing,3,True,0.5857,0.4143,Relevant,Exact framing pneumatic nail-gun ricochet injuries with eye/face PPE and trigger/discharge controls.,0,220953491,Nonfatal,A framing nail ricocheted off another nail or metal hanger,Hitachi pneumatic nail gun,Safety glasses or face shield,220953491; 220948699; 220956643,Safety glasses or face shield; Accidental discharge protection; Proper tool maintenance and personal protective equipment,"=== PRE-TASK SAFETY WARNING (GROUNDED IN OSHA HISTORICAL CASES) ===
 Task Query: Operating a pneumatic nail gun for residential wall framing
 Matched Cases: 3 (Fatal: 0/3, distance <= 0.65)
 

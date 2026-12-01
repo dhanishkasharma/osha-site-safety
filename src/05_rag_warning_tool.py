@@ -57,6 +57,30 @@ EVAL_20_QUERIES = [
     "Operating a pneumatic nail gun for residential wall framing",
 ]
 
+# Explicit per-query relevance judgments against retrieved top-3 OSHA cases and controls
+EVAL_20_JUDGMENTS: dict[int, tuple[str, str]] = {
+    1: ("Partially Relevant", "Matched crane tip-over and swing-radius controls (220860423/220910020/220827372); missed 8m shuttering fall due to 'shuttering' vs 'formwork' terminology."),
+    2: ("Relevant", "Directly retrieved residential roof fall cases and fall-protection harness controls."),
+    3: ("Relevant", "Exact trench collapse near utility lines (220821169/220830038) with shoring/sloping/trench-box controls."),
+    4: ("Relevant", "Exact tubular scaffold fall cases with scaffold inspection, secure planking, and fall-arrest controls."),
+    5: ("Relevant", "Exact crane-boom overhead power-line electrocution cases and clearance controls."),
+    6: ("Relevant", "Exact energized electrical panel/fuse contact cases with LOTO and electrical PPE controls."),
+    7: ("Relevant", "Exact enclosed-tank welding/gas asphyxiation cases with confined-space testing and purging controls."),
+    8: ("Relevant", "Exact table-saw kickback and unguarded blade injuries with anti-kickback and blade-guard controls."),
+    9: ("Relevant", "Exact scissor-lift fall/clearance fatalities with guardrail, fall-protection, and overhead-clearance controls."),
+    10: ("Relevant", "Exact masonry wall collapse during demolition with exclusion-zone and wall-bracing/shoring controls."),
+    11: ("Relevant", "Exact forklift rebar-bundle slip/struck-by incident with load securement and rigging controls."),
+    12: ("Relevant", "Exact roof skylight fall cases with skylight guard/cover and fall-protection controls."),
+    13: ("Relevant", "Exact backing vehicle/dump-truck work-zone fatalities with spotter and backup-alarm controls."),
+    14: ("Relevant", "Exact ladder slip while carrying materials with 3-points-of-contact and ladder-securement controls."),
+    15: ("Relevant", "Exact tree-limb contact with overhead power lines and clearance/rigging controls."),
+    16: ("Partially Relevant", "Lowest similarity (0.385, near 0.65 cutoff); captured elevated deck fall & shoring controls but lacked bridge-deck specificity."),
+    17: ("Partially Relevant", "Top-1 hit wheel-loader run-over near rock crusher; ranks 2-3 hit exact conveyor LOTO & jam-clearance controls."),
+    18: ("Relevant", "Highest similarity (0.645); exact angle-grinder kickback cases with machine-guard controls."),
+    19: ("Relevant", "Exact manhole toxic-fume & ladder fall fatalities with atmospheric testing, ventilation, and respiratory PPE."),
+    20: ("Relevant", "Exact framing pneumatic nail-gun ricochet injuries with eye/face PPE and trigger/discharge controls."),
+}
+
 _CACHED_MODEL: SentenceTransformer | None = None
 _CACHED_COLLECTION: chromadb.Collection | None = None
 
@@ -306,6 +330,15 @@ def run_eval_20(
         best_dist = res["best_distance"]
         best_sim = round(1.0 - best_dist, 4) if best_dist is not None else None
 
+        if not res["within_threshold"]:
+            judgment = "Low Confidence / Refused"
+            notes = f"Best distance ({best_dist:.3f}) exceeded {threshold:.2f} threshold; refused to guess controls."
+        else:
+            judgment, notes = EVAL_20_JUDGMENTS.get(
+                idx,
+                ("Relevant", "Matched within similarity cutoff with grounded historical controls."),
+            )
+
         rows.append(
             {
                 "query_id": idx,
@@ -314,6 +347,8 @@ def run_eval_20(
                 "within_threshold": res["within_threshold"],
                 "best_similarity": best_sim,
                 "best_distance": round(best_dist, 4) if best_dist is not None else None,
+                "relevance_judgment": judgment,
+                "notes": notes,
                 "fatal_count": res["fatal_count"],
                 "top1_summary_nr": top1_meta.get("summary_nr", ""),
                 "top1_severity": top1_meta.get("Degree of Injury", ""),
@@ -333,14 +368,15 @@ def run_eval_20(
     eval_df.to_csv(out_path, index=False)
 
     print(f"\nSaved 20-query evaluation to {out_path} ({len(eval_df)} rows, top_k={top_k}, threshold={threshold:.2f})")
+    print("Relevance breakdown:", eval_df["relevance_judgment"].value_counts().to_dict())
     summary_cols = [
         "query_id",
         "matched_count",
         "best_similarity",
+        "relevance_judgment",
         "fatal_count",
         "top1_summary_nr",
         "top1_cause",
-        "consolidated_controls",
     ]
     print(eval_df[summary_cols].to_string(index=False))
     return eval_df

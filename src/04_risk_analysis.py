@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import pandas as pd
@@ -10,6 +11,44 @@ REQUIRED_COLUMNS = [
     "missing_control",
     "Degree of Injury",
 ]
+
+CANONICAL_CAUSE_RULES: list[tuple[str, re.Pattern[str]]] = [
+    ("Collapse / cave-in", re.compile(r"\b(?:collapse|cave[- ]?in|caved|trench wall|structural failure)\b", re.I)),
+    ("Electrocution / electrical contact", re.compile(r"\b(?:electrocut\w*|electric\w*|shock|energized|power\s?line|arc flash|voltage)\b", re.I)),
+    ("Thermal / chemical / fire", re.compile(r"\b(?:fire|flame|burn|explosion|blast|chemical|acid|fume|vapor|asphyxiat\w*|inhal\w*|smoke|carbon monoxide|toxic|steam)\b", re.I)),
+    ("Fall from height", re.compile(r"\b(?:fell|fall)\b.*\b(?:from|off|through|into|roof|ladder|scaffold|lift|height|elevation|floor|opening|skylight|bridge|beam|platform|hole|pit|shaft|tree)\b|\b(?:roof|ladder|scaffold|elevation|skylight)\b.*\b(?:fell|fall)\b", re.I)),
+    ("Slip / trip / same-level fall", re.compile(r"\b(?:slip\w*|trip\w*|same[- ]?level)\b", re.I)),
+    ("Caught-in or -between", re.compile(r"\b(?:caught|crush\w*|pinch\w*|pinned|squeez\w*|trapped|amputat\w*|pulled into|entangl\w*|rolled over|rollover|blade|nip point|conveyor)\b", re.I)),
+    ("Struck-by object/equipment", re.compile(r"\b(?:struck|hit|ran over|run over|backed over|falling object|kickback|kicked back|flying|dropped|collided)\b", re.I)),
+]
+
+CANONICAL_ACTIVITY_RULES: list[tuple[str, re.Pattern[str]]] = [
+    ("Roofing", re.compile(r"\broof\w*\b", re.I)),
+    ("Trenching / Excavation", re.compile(r"\b(?:trench\w*|excavat\w*|digging|sewer|drainage|pipe laying)\b", re.I)),
+    ("Scaffolding", re.compile(r"\bscaffold\w*\b", re.I)),
+    ("Tree Trimming / Logging", re.compile(r"\b(?:tree|limb|logging|felling|pruning|trimming|bucking|brush)\b", re.I)),
+    ("Electrical Work", re.compile(r"\b(?:electric\w*|wiring|wire|panel|breaker|transformer|power\s?line|voltage|light)\b", re.I)),
+    ("Crane / Rigging", re.compile(r"\b(?:crane|rigging|hoist\w*|lifting|sling)\b", re.I)),
+    ("Welding / Hot Work", re.compile(r"\b(?:weld\w*|torch|brazing|solder\w*)\b", re.I)),
+    ("Demolition", re.compile(r"\bdemolit\w*\b", re.I)),
+    ("Equipment Maintenance / Repair", re.compile(r"\b(?:maint\w*|repair\w*|clean\w*|servicing|adjust\w*|troubleshoot\w*|inspect\w*|clearing jam|unjam\w*)\b", re.I)),
+    ("Wood / Metal Cutting", re.compile(r"\b(?:saw|cutting|milling|grinding|drilling|machin\w*)\b", re.I)),
+    ("Material Handling / Loading", re.compile(r"\b(?:material|load\w*|unload\w*|forklift|pallet|stack\w*|moving|carrying|lifting|rigging|freight)\b", re.I)),
+    ("Concrete / Framing / Masonry", re.compile(r"\b(?:concrete|formwork|shuttering|framing|masonry|rebar|steel|drywall|painting|flooring|plumbing|ductwork|carpentry|paving)\b", re.I)),
+    ("Vehicle / Equipment Operation", re.compile(r"\b(?:driv\w*|operat\w*|truck|tractor|backhoe|excavator|loader|dozer|mower)\b", re.I)),
+    ("Walking / Site Cleanup", re.compile(r"\b(?:walk\w*|climb\w*|stand\w*|cleanup|sweeping|flagging)\b", re.I)),
+]
+
+
+def canonicalize_with_rules(text: str, rules: list[tuple[str, re.Pattern[str]]], default: str) -> str:
+    """Map free-text extracted labels onto standardized taxonomy buckets."""
+    cleaned = str(text).strip()
+    if not cleaned or cleaned.lower() in {"not stated", "unknown", "none", "n/a"}:
+        return default
+    for label, pattern in rules:
+        if pattern.search(cleaned):
+            return label
+    return default
 
 # Minimalistic pastel-pink / dark theme palette
 BG_FIG = "#111116"
@@ -85,6 +124,16 @@ def load_and_validate(csv_path: Path) -> pd.DataFrame:
         df[col] = df[col].fillna("not stated").astype(str).str.strip().replace("", "not stated")
 
     df["is_fatal"] = df["Degree of Injury"].astype(str).str.strip().str.lower() == "fatal"
+    df["is_hospitalized"] = (~df["is_fatal"]) & df["Abstract Text"].fillna("").astype(str).str.contains(
+        r"\b(?:hospital(?:ized|ization)?|admitted)\b",
+        case=False,
+        regex=True,
+    )
+    df["is_fatal_or_hosp"] = df["is_fatal"] | df["is_hospitalized"]
+    df["cause_std"] = df["cause"].apply(lambda x: canonicalize_with_rules(x, CANONICAL_CAUSE_RULES, "Other"))
+    df["activity_std"] = df["activity"].apply(
+        lambda x: canonicalize_with_rules(x, CANONICAL_ACTIVITY_RULES, "Other / Unspecified")
+    )
     return df
 
 
@@ -283,6 +332,98 @@ def plot_top_equipment_risks(equip_sev: pd.DataFrame, overall_fatal_rate: float,
     plt.close(fig)
 
 
+def summarize_activity_cause_pairs(df: pd.DataFrame, min_count: int = 15) -> pd.DataFrame:
+    """Compute fatality and nonfatal hospitalization rates by canonical (activity, cause) pairs."""
+    grouped = (
+        df.groupby(["activity_std", "cause_std"], dropna=False)
+        .agg(
+            total=("is_fatal", "size"),
+            fatal=("is_fatal", "sum"),
+            hospitalized_nonfatal=("is_hospitalized", "sum"),
+            fatal_or_hosp=("is_fatal_or_hosp", "sum"),
+        )
+        .assign(
+            fatality_rate_pct=lambda d: (d["fatal"] / d["total"] * 100).round(1),
+            hospitalization_rate_pct=lambda d: (d["hospitalized_nonfatal"] / d["total"] * 100).round(1),
+            fatal_or_hosp_rate_pct=lambda d: (d["fatal_or_hosp"] / d["total"] * 100).round(1),
+        )
+        .reset_index()
+        .rename(columns={"activity_std": "activity", "cause_std": "cause"})
+    )
+    grouped = grouped[grouped["total"] >= min_count]
+    return grouped.sort_values(
+        ["fatal_or_hosp_rate_pct", "fatality_rate_pct", "total"],
+        ascending=[False, False, False],
+    ).reset_index(drop=True)
+
+
+def plot_activity_cause_risks(
+    pair_df: pd.DataFrame,
+    overall_fh_rate: float,
+    out_path: Path,
+) -> None:
+    """Plot stacked Fatality + Hospitalization rates (%) for top 12 (activity, cause) pairs."""
+    df_plot = pair_df.head(12).iloc[::-1].reset_index(drop=True)
+    y_pos = list(range(len(df_plot)))
+    labels = [truncate_label(f"{r['activity']}  |  {r['cause']}", 48) for _, r in df_plot.iterrows()]
+
+    fig, ax = plt.subplots(figsize=(11.5, 6.4))
+    ax.barh(y_pos, df_plot["fatality_rate_pct"], color=PINK_BRIGHT, height=0.62, label="Fatal (%)")
+    ax.barh(
+        y_pos,
+        df_plot["hospitalization_rate_pct"],
+        left=df_plot["fatality_rate_pct"],
+        color=PINK_SOFT,
+        height=0.62,
+        label="Nonfatal Hospitalized (%)",
+    )
+
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels(labels, fontsize=9)
+    add_top_mean_annotation(
+        ax,
+        overall_fh_rate,
+        len(df_plot),
+        f"Mean Fatal+Hosp ({overall_fh_rate:.1f}%)",
+    )
+
+    ax.xaxis.grid(True, alpha=0.5)
+    ax.set_axisbelow(True)
+    ax.set_xlim(0, 135)
+    ax.xaxis.set_major_formatter(mtick.PercentFormatter())
+    ax.set_xlabel("Share Ending in Death or Hospitalization (%)", fontsize=10, labelpad=8)
+    ax.set_title(
+        "Top Activity–Cause Pairs Ending in Death or Hospitalization (min. 15 incidents)",
+        fontsize=12.5,
+        fontweight="bold",
+        loc="left",
+        pad=28,
+    )
+    ax.legend(
+        frameon=False,
+        loc="lower left",
+        bbox_to_anchor=(0.0, 1.01),
+        ncol=2,
+        fontsize=9,
+    )
+
+    for idx, row in df_plot.iterrows():
+        combined = float(row["fatal_or_hosp_rate_pct"])
+        ax.text(
+            combined + 1.4,
+            idx,
+            f"{combined:.1f}% (fatal {row['fatality_rate_pct']:.1f}%, n={int(row['total'])})",
+            va="center",
+            ha="left",
+            fontsize=8.2,
+            color=TEXT_PRIMARY,
+        )
+
+    plt.tight_layout()
+    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
 def print_exposure_bias_insights(
     df: pd.DataFrame,
     cause_sev: pd.DataFrame,
@@ -359,16 +500,25 @@ def main() -> None:
         ["fatality_rate_pct", "total"], ascending=[False, False]
     )
     equip_sev = summarize_fatality_by(df, "equipment", min_count=15)
+    pair_sev = summarize_activity_cause_pairs(df, min_count=15)
 
+    pair_out_path = Path("outputs/activity_cause_risks.csv")
+    pair_out_path.parent.mkdir(parents=True, exist_ok=True)
+    pair_sev.to_csv(pair_out_path, index=False)
+
+    overall_fh_rate = df["is_fatal_or_hosp"].mean() * 100
     print("\n=== Fatality Rate by Top 15 Causes (by volume) ===")
     print(top15_cause_sev.to_string())
     print("\n=== Fatality Rate by Equipment (n >= 15) ===")
     print(equip_sev.to_string())
+    print(f"\n=== Top 15 (Activity, Cause) Pairs by Death / Hospitalization Rate (n >= 15, saved to {pair_out_path}) ===")
+    print(pair_sev.head(15).to_string(index=False))
 
     configure_dark_pastel_style()
     plot_cause_distribution(cause_freq, charts_dir / "cause_distribution.png")
     plot_severity_by_cause(cause_sev, overall_fatal_rate, charts_dir / "severity_by_cause.png")
     plot_top_equipment_risks(equip_sev, overall_fatal_rate, charts_dir / "top_equipment_risks.png")
+    plot_activity_cause_risks(pair_sev, overall_fh_rate, charts_dir / "activity_cause_risks.png")
 
     print(f"\nSaved charts to {charts_dir}/")
     print_exposure_bias_insights(df, cause_sev, equip_sev)

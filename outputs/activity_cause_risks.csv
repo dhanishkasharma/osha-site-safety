@@ -1,0 +1,55 @@
+activity,cause,total,fatal,hospitalized_nonfatal,fatal_or_hosp,fatality_rate_pct,hospitalization_rate_pct,fatal_or_hosp_rate_pct
+Trenching / Excavation,Collapse / cave-in,38,32,6,38,84.2,15.8,100.0
+Trenching / Excavation,Caught-in or -between,15,12,3,15,80.0,20.0,100.0
+Concrete / Framing / Masonry,Fall from height,45,33,12,45,73.3,26.7,100.0
+Tree Trimming / Logging,Struck-by object/equipment,70,61,8,69,87.1,11.4,98.6
+Equipment Maintenance / Repair,Thermal / chemical / fire,34,23,10,33,67.6,29.4,97.1
+Crane / Rigging,Other,35,20,14,34,57.1,40.0,97.1
+Other / Unspecified,Electrocution / electrical contact,54,42,10,52,77.8,18.5,96.3
+Trenching / Excavation,Other,27,21,5,26,77.8,18.5,96.3
+Walking / Site Cleanup,Struck-by object/equipment,76,58,15,73,76.3,19.7,96.1
+Roofing,Fall from height,172,138,27,165,80.2,15.7,95.9
+Other / Unspecified,Collapse / cave-in,23,20,2,22,87.0,8.7,95.7
+Trenching / Excavation,Struck-by object/equipment,21,18,2,20,85.7,9.5,95.2
+Equipment Maintenance / Repair,Fall from height,40,30,8,38,75.0,20.0,95.0
+Concrete / Framing / Masonry,Struck-by object/equipment,18,13,4,17,72.2,22.2,94.4
+Scaffolding,Fall from height,29,22,5,27,75.9,17.2,93.1
+Material Handling / Loading,Fall from height,58,35,19,54,60.3,32.8,93.1
+Electrical Work,Electrocution / electrical contact,68,49,14,63,72.1,20.6,92.6
+Vehicle / Equipment Operation,Struck-by object/equipment,105,84,13,97,80.0,12.4,92.4
+Vehicle / Equipment Operation,Fall from height,26,19,5,24,73.1,19.2,92.3
+Other / Unspecified,Struck-by object/equipment,252,186,45,231,73.8,17.9,91.7
+Vehicle / Equipment Operation,Other,136,95,29,124,69.9,21.3,91.2
+Tree Trimming / Logging,Fall from height,22,17,3,20,77.3,13.6,90.9
+Welding / Hot Work,Other,33,20,10,30,60.6,30.3,90.9
+Crane / Rigging,Caught-in or -between,22,12,8,20,54.5,36.4,90.9
+Electrical Work,Other,43,30,9,39,69.8,20.9,90.7
+Tree Trimming / Logging,Other,52,37,10,47,71.2,19.2,90.4
+Wood / Metal Cutting,Struck-by object/equipment,41,20,17,37,48.8,41.5,90.2
+Roofing,Other,69,44,18,62,63.8,26.1,89.9
+Other / Unspecified,Fall from height,270,188,54,242,69.6,20.0,89.6
+Material Handling / Loading,Other,163,105,41,146,64.4,25.2,89.6
+Equipment Maintenance / Repair,Electrocution / electrical contact,38,24,10,34,63.2,26.3,89.5
+Electrical Work,Fall from height,27,18,6,24,66.7,22.2,88.9
+Material Handling / Loading,Struck-by object/equipment,108,68,28,96,63.0,25.9,88.9
+Other / Unspecified,Thermal / chemical / fire,88,61,17,78,69.3,19.3,88.6
+Concrete / Framing / Masonry,Caught-in or -between,25,15,7,22,60.0,28.0,88.0
+Vehicle / Equipment Operation,Caught-in or -between,97,75,10,85,77.3,10.3,87.6
+Tree Trimming / Logging,Caught-in or -between,16,12,2,14,75.0,12.5,87.5
+Walking / Site Cleanup,Fall from height,60,35,17,52,58.3,28.3,86.7
+Walking / Site Cleanup,Other,73,41,22,63,56.2,30.1,86.3
+Other / Unspecified,Other,702,449,155,604,64.0,22.1,86.0
+Concrete / Framing / Masonry,Other,53,28,17,45,52.8,32.1,84.9
+Equipment Maintenance / Repair,Struck-by object/equipment,31,21,5,26,67.7,16.1,83.9
+Equipment Maintenance / Repair,Slip / trip / same-level fall,17,4,10,14,23.5,58.8,82.4
+Roofing,Slip / trip / same-level fall,16,4,9,13,25.0,56.2,81.2
+Scaffolding,Other,19,9,6,15,47.4,31.6,78.9
+Other / Unspecified,Slip / trip / same-level fall,58,18,27,45,31.0,46.6,77.6
+Equipment Maintenance / Repair,Caught-in or -between,105,33,46,79,31.4,43.8,75.2
+Material Handling / Loading,Caught-in or -between,109,51,30,81,46.8,27.5,74.3
+Equipment Maintenance / Repair,Other,146,67,41,108,45.9,28.1,74.0
+Other / Unspecified,Caught-in or -between,263,94,97,191,35.7,36.9,72.6
+Walking / Site Cleanup,Slip / trip / same-level fall,35,6,19,25,17.1,54.3,71.4
+Material Handling / Loading,Slip / trip / same-level fall,17,5,7,12,29.4,41.2,70.6
+Wood / Metal Cutting,Caught-in or -between,137,18,70,88,13.1,51.1,64.2
+Wood / Metal Cutting,Other,98,38,23,61,38.8,23.5,62.2
