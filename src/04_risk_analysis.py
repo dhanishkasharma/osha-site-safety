@@ -407,24 +407,58 @@ def summarize_activity_cause_pairs(df: pd.DataFrame, min_count: int = 15) -> pd.
     ).reset_index(drop=True)
 
 
+SHORT_ACTIVITY_LABELS: dict[str, str] = {
+    "Roofing": "Roofing",
+    "Trenching / Excavation": "Trenching",
+    "Scaffolding": "Scaffolding",
+    "Tree Trimming / Logging": "Tree Logging",
+    "Electrical Work": "Electrical",
+    "Crane / Rigging": "Crane/Rigging",
+    "Welding / Hot Work": "Welding/Hot Work",
+    "Demolition": "Demolition",
+    "Equipment Maintenance / Repair": "Equip. Maint.",
+    "Wood / Metal Cutting": "Cutting/Machining",
+    "Material Handling / Loading": "Material Handling",
+    "Concrete / Framing / Masonry": "Concrete/Masonry",
+    "Vehicle / Equipment Operation": "Equip. Operation",
+    "Walking / Site Cleanup": "Cleanup/Walking",
+    "Other / Unspecified": "Other Tasks",
+}
+
+SHORT_CAUSE_LABELS: dict[str, str] = {
+    "Collapse / cave-in": "Cave-in",
+    "Electrocution / electrical contact": "Electrocution",
+    "Thermal / chemical / fire": "Thermal",
+    "Fall from height": "Fall",
+    "Slip / trip / same-level fall": "Slip/Trip",
+    "Caught-in or -between": "Caught-in",
+    "Struck-by object/equipment": "Struck-by",
+    "Other": "Other",
+}
+
+
 def plot_activity_cause_risks(
     pair_df: pd.DataFrame,
     overall_fh_rate: float,
     out_path: Path,
 ) -> None:
-    """Plot stacked Fatality + Hospitalization rates (%) for top 12 (activity, cause) pairs."""
-    df_plot = pair_df.head(12).iloc[::-1].reset_index(drop=True)
+    """Plot stacked Fatality + Hospitalization rates (%) for top 8 (activity, cause) pairs."""
+    df_plot = pair_df.head(8).iloc[::-1].reset_index(drop=True)
     y_pos = list(range(len(df_plot)))
-    labels = [truncate_label(f"{r['activity']}  |  {r['cause']}", 48) for _, r in df_plot.iterrows()]
+    labels = [
+        f"{SHORT_ACTIVITY_LABELS.get(r['activity'], r['activity'])} | "
+        f"{SHORT_CAUSE_LABELS.get(r['cause'], r['cause'])}"
+        for _, r in df_plot.iterrows()
+    ]
 
-    fig, ax = plt.subplots(figsize=(11.5, 6.4))
-    ax.barh(y_pos, df_plot["fatality_rate_pct"], color=SAFETY_ORANGE, height=0.62, label="Fatal (%)")
+    fig, ax = plt.subplots(figsize=(10.5, 5.2))
+    ax.barh(y_pos, df_plot["fatality_rate_pct"], color=SAFETY_ORANGE, height=0.58, label="Fatal (%)")
     ax.barh(
         y_pos,
         df_plot["hospitalization_rate_pct"],
         left=df_plot["fatality_rate_pct"],
         color=TEAL,
-        height=0.62,
+        height=0.58,
         label="Nonfatal Hospitalized (%)",
     )
 
@@ -439,12 +473,12 @@ def plot_activity_cause_risks(
 
     ax.xaxis.grid(True, alpha=0.85)
     ax.set_axisbelow(True)
-    ax.set_xlim(0, 136)
+    ax.set_xlim(0, 122)
     ax.xaxis.set_major_formatter(mtick.PercentFormatter())
     ax.set_xlabel("Share Ending in Death or Hospitalization (%)", fontsize=10, fontweight="bold", labelpad=8)
     ax.set_title(
-        "Top Activity–Cause Pairs Ending in Death or Hospitalization (min. 15 incidents)",
-        fontsize=12.5,
+        "Top 8 Activity–Cause Pairs by Death or Hospitalization Rate (min. 15 incidents)",
+        fontsize=12.0,
         fontweight="bold",
         loc="left",
         pad=28,
@@ -462,10 +496,10 @@ def plot_activity_cause_risks(
         ax.text(
             combined + 1.5,
             idx,
-            f"{combined:.1f}% (fatal {row['fatality_rate_pct']:.1f}%, n={int(row['total'])})",
+            f"{combined:.1f}% (n={int(row['total'])})",
             va="center",
             ha="left",
-            fontsize=8.5,
+            fontsize=9,
             fontweight="bold",
             color=TEXT_PRIMARY,
         )
