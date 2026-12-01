@@ -1,0 +1,9 @@
+field,model,n_eval,exact_accuracy_pct,macro_f1_pct,weighted_f1_pct,cohen_kappa,token_f1_pct,notes
+cause,TF-IDF + LogReg,150,75.33,69.89,76.19,0.6993,76.24,8-class controlled taxonomy
+cause,Qwen2.5-7B-4bit,150,89.33,89.44,89.46,0.8694,89.71,8-class controlled taxonomy
+activity,TF-IDF + LogReg,150,,,,,,Not predicted by baseline
+activity,Qwen2.5-7B-4bit,150,34.67,,,,41.24,Normalized exact & token F1
+equipment,TF-IDF + LogReg,150,62.67,,,,63.67,Normalized exact & token F1
+equipment,Qwen2.5-7B-4bit,150,62.67,,,,70.0,Normalized exact & token F1
+missing_control,TF-IDF + LogReg,150,,,,,,Not predicted by baseline
+missing_control,Qwen2.5-7B-4bit,150,55.33,,,,58.22,Normalized exact & token F1

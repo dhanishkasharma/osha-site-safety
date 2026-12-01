@@ -1,0 +1,14 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+chromadb
+sentence-transformers
+pydantic
+tqdm
+# Note: src/03_llm_extraction_colab.py (Google Colab T4 GPU) additionally uses:
+# torch
+# transformers
+# accelerate
+# bitsandbytes
