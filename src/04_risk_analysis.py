@@ -50,19 +50,59 @@ def canonicalize_with_rules(text: str, rules: list[tuple[str, re.Pattern[str]]],
             return label
     return default
 
-# Minimalistic pastel-pink / dark theme palette
-BG_FIG = "#111116"
-BG_AX = "#171720"
-GRID_COLOR = "#2A2A36"
-TEXT_PRIMARY = "#F7EDF2"
-TEXT_MUTED = "#B6A6B0"
-PINK_PRIMARY = "#F4A6C1"
-PINK_BRIGHT = "#FF7EB6"
-PINK_SOFT = "#F9D0DF"
-SLATE_NONFATAL = "#4A4458"
+# Editorial light-mode palette (pure white cards for #FDF8EC warm cream slides)
+BG_FIG = "#FFFFFF"
+BG_AX = "#FFFFFF"
+BORDER_COLOR = "#CBD5E1"
+GRID_COLOR = "#E2E8F0"
+TEXT_PRIMARY = "#1E293B"
+TEXT_MUTED = "#64748B"
+SLATE_BLUE = "#4B648D"
+SAFETY_ORANGE = "#F26430"
+TEAL = "#2A9D8F"
+SLATE_NONFATAL = "#CBD5E1"
 
 
-def configure_dark_pastel_style() -> None:
+def configure_editorial_light_style() -> None:
+    """Apply clean light-mode editorial styling with pure white canvas and slate borders."""
+    plt.rcParams.update(
+        {
+            "figure.facecolor": BG_FIG,
+            "figure.edgecolor": BORDER_COLOR,
+            "axes.facecolor": BG_AX,
+            "axes.edgecolor": BORDER_COLOR,
+            "axes.linewidth": 1.0,
+            "axes.labelcolor": TEXT_PRIMARY,
+            "axes.titlecolor": TEXT_PRIMARY,
+            "xtick.color": TEXT_MUTED,
+            "ytick.color": TEXT_MUTED,
+            "text.color": TEXT_PRIMARY,
+            "grid.color": GRID_COLOR,
+            "grid.linestyle": "--",
+            "grid.linewidth": 0.75,
+            "font.sans-serif": ["DejaVu Sans", "Calibri", "Arial"],
+            "axes.spines.top": True,
+            "axes.spines.right": True,
+            "axes.spines.left": True,
+            "axes.spines.bottom": True,
+        }
+    )
+
+
+def save_editorial_figure(fig: plt.Figure, out_path: Path) -> None:
+    """Save figure at 300 DPI with a crisp 1px slate-gray border around pure white canvas."""
+    fig.patch.set_facecolor(BG_FIG)
+    fig.patch.set_edgecolor(BORDER_COLOR)
+    fig.patch.set_linewidth(1.2)
+    fig.savefig(
+        out_path,
+        dpi=300,
+        bbox_inches="tight",
+        pad_inches=0.22,
+        facecolor=BG_FIG,
+        edgecolor=BORDER_COLOR,
+    )
+    plt.close(fig)
     """Apply minimalistic dark-mode + pastel-pink styling to matplotlib."""
     plt.rcParams.update(
         {
@@ -168,13 +208,13 @@ def summarize_fatality_by(df: pd.DataFrame, group_col: str, min_count: int = 1) 
 
 def add_top_mean_annotation(ax: plt.Axes, mean_value: float, num_bars: int, label: str) -> None:
     """Draw a vertical dashed mean line with its label positioned cleanly above the top bar."""
-    ax.axvline(mean_value, color=PINK_SOFT, linestyle="--", linewidth=1.2, alpha=0.9, zorder=3)
-    ax.set_ylim(-0.6, num_bars + 0.15)
+    ax.axvline(mean_value, color=TEAL, linestyle="--", linewidth=1.4, alpha=0.95, zorder=3)
+    ax.set_ylim(-0.6, num_bars + 0.22)
     ax.text(
         mean_value,
-        num_bars - 0.35,
+        num_bars - 0.32,
         label,
-        color=PINK_SOFT,
+        color=TEAL,
         fontsize=8.5,
         fontweight="bold",
         ha="center",
@@ -183,22 +223,28 @@ def add_top_mean_annotation(ax: plt.Axes, mean_value: float, num_bars: int, labe
 
 
 def plot_cause_distribution(cause_summary: pd.DataFrame, out_path: Path) -> None:
-    """Plot horizontal bar chart of incident counts for the top 15 causes."""
-    df_plot = cause_summary.head(15).sort_values("count", ascending=True)
-    y_pos = range(len(df_plot))
+    """Plot horizontal bar chart of incident counts across the 8 canonical cause classes."""
+    df_plot = cause_summary.head(8).sort_values("count", ascending=True)
+    y_pos = list(range(len(df_plot)))
     labels = [truncate_label(lbl, 45) for lbl in df_plot.index]
 
-    fig, ax = plt.subplots(figsize=(10.5, 6.2))
-    colors = [PINK_BRIGHT if i == len(df_plot) - 1 else PINK_PRIMARY for i in range(len(df_plot))]
-    bars = ax.barh(y_pos, df_plot["count"], color=colors, height=0.62, edgecolor="none")
+    fig, ax = plt.subplots(figsize=(10.2, 5.4))
+    colors = [SAFETY_ORANGE if i >= len(df_plot) - 2 else SLATE_BLUE for i in range(len(df_plot))]
+    bars = ax.barh(y_pos, df_plot["count"], color=colors, height=0.60, edgecolor="none")
 
-    ax.set_yticks(list(y_pos))
-    ax.set_yticklabels(labels, fontsize=9)
-    ax.xaxis.grid(True, alpha=0.5)
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels(labels, fontsize=9.5, color=TEXT_PRIMARY)
+    ax.xaxis.grid(True, alpha=0.85)
     ax.set_axisbelow(True)
-    ax.set_xlim(0, df_plot["count"].max() * 1.22)
-    ax.set_xlabel("Number of Incidents", fontsize=10, labelpad=8)
-    ax.set_title("Top 15 Causes by Incident Volume", fontsize=13, fontweight="bold", loc="left", pad=12)
+    ax.set_xlim(0, df_plot["count"].max() * 1.24)
+    ax.set_xlabel("Number of Incidents", fontsize=10, fontweight="bold", labelpad=8)
+    ax.set_title(
+        "Incident Distribution by Canonical Cause (8-Class Taxonomy)",
+        fontsize=12.5,
+        fontweight="bold",
+        loc="left",
+        pad=12,
+    )
 
     for bar, pct in zip(bars, df_plot["pct"]):
         width = bar.get_width()
@@ -208,71 +254,76 @@ def plot_cause_distribution(cause_summary: pd.DataFrame, out_path: Path) -> None
             f"{int(width):,} ({pct:.1f}%)",
             va="center",
             ha="left",
-            fontsize=8.5,
+            fontsize=9,
+            fontweight="bold",
             color=TEXT_PRIMARY,
         )
 
     plt.tight_layout()
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
-    plt.close(fig)
+    save_editorial_figure(fig, out_path)
 
 
 def plot_severity_by_cause(cause_sev: pd.DataFrame, overall_fatal_rate: float, out_path: Path) -> None:
-    """Plot Fatal vs Nonfatal counts alongside Fatality Rate (%) for the top 15 causes by volume."""
-    top15 = cause_sev.sort_values("total", ascending=False).head(15)
-    df_plot = top15.sort_values("fatality_rate_pct", ascending=True)
+    """Plot Fatal vs Nonfatal counts alongside Fatality Rate (%) across canonical causes."""
+    df_plot = cause_sev.sort_values("fatality_rate_pct", ascending=True)
     y_pos = list(range(len(df_plot)))
     labels = [truncate_label(lbl, 45) for lbl in df_plot.index]
 
     fig, (ax1, ax2) = plt.subplots(
         1,
         2,
-        figsize=(13.5, 6.6),
+        figsize=(13.2, 5.6),
         sharey=True,
-        gridspec_kw={"width_ratios": [1.0, 1.05]},
+        gridspec_kw={"width_ratios": [1.0, 1.08]},
     )
 
-    ax1.barh(y_pos, df_plot["fatal"], color=PINK_BRIGHT, height=0.6, label="Fatal")
+    ax1.barh(y_pos, df_plot["fatal"], color=SAFETY_ORANGE, height=0.58, label="Fatal")
     ax1.barh(
         y_pos,
         df_plot["nonfatal"],
         left=df_plot["fatal"],
-        color=SLATE_NONFATAL,
-        height=0.6,
+        color=TEAL,
+        height=0.58,
         label="Nonfatal",
     )
     ax1.set_yticks(y_pos)
-    ax1.set_yticklabels(labels, fontsize=9)
-    ax1.set_ylim(-0.6, len(df_plot) + 0.15)
-    ax1.xaxis.grid(True, alpha=0.5)
+    ax1.set_yticklabels(labels, fontsize=9.5, color=TEXT_PRIMARY)
+    ax1.set_ylim(-0.6, len(df_plot) + 0.22)
+    ax1.xaxis.grid(True, alpha=0.85)
     ax1.set_axisbelow(True)
-    ax1.set_xlabel("Incident Volume (Fatal + Nonfatal)", fontsize=10, labelpad=8)
+    ax1.set_xlim(0, df_plot["total"].max() * 1.12)
+    ax1.set_xlabel("Incident Volume (Fatal + Nonfatal)", fontsize=10, fontweight="bold", labelpad=8)
     ax1.set_title("Volume by Severity", fontsize=11.5, fontweight="bold", loc="left", pad=10)
     ax1.legend(frameon=False, loc="lower right", fontsize=9)
 
-    bars = ax2.barh(y_pos, df_plot["fatality_rate_pct"], color=PINK_PRIMARY, height=0.6)
+    bar_colors = [
+        SAFETY_ORANGE if r >= overall_fatal_rate else SLATE_BLUE
+        for r in df_plot["fatality_rate_pct"]
+    ]
+    bars = ax2.barh(y_pos, df_plot["fatality_rate_pct"], color=bar_colors, height=0.58)
     add_top_mean_annotation(ax2, overall_fatal_rate, len(df_plot), f"Dataset Mean ({overall_fatal_rate:.1f}%)")
-    ax2.xaxis.grid(True, alpha=0.5)
+    ax2.xaxis.grid(True, alpha=0.85)
     ax2.set_axisbelow(True)
-    ax2.set_xlim(0, 118)
+    ax2.set_xlim(0, 122)
     ax2.xaxis.set_major_formatter(mtick.PercentFormatter())
-    ax2.set_xlabel("Fatality Rate (%)", fontsize=10, labelpad=8)
+    ax2.set_xlabel("Fatality Rate (%)", fontsize=10, fontweight="bold", labelpad=8)
     ax2.set_title("Lethality Rate by Cause", fontsize=11.5, fontweight="bold", loc="left", pad=10)
 
     for bar, total in zip(bars, df_plot["total"]):
         rate = bar.get_width()
         ax2.text(
-            rate + 1.4,
+            rate + 1.5,
             bar.get_y() + bar.get_height() / 2,
-            f"{rate:.1f}% (n={int(total)})",
+            f"{rate:.1f}% (n={int(total):,})",
             va="center",
             ha="left",
             fontsize=8.5,
+            fontweight="bold",
             color=TEXT_PRIMARY,
         )
 
     fig.suptitle(
-        "Severity vs. Volume Across Top 15 Incident Causes",
+        "Severity vs. Volume Across 8 Canonical Incident Causes",
         fontsize=13.5,
         fontweight="bold",
         x=0.02,
@@ -280,8 +331,7 @@ def plot_severity_by_cause(cause_sev: pd.DataFrame, overall_fatal_rate: float, o
         y=0.99,
     )
     plt.tight_layout()
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
-    plt.close(fig)
+    save_editorial_figure(fig, out_path)
 
 
 def plot_top_equipment_risks(equip_sev: pd.DataFrame, overall_fatal_rate: float, out_path: Path) -> None:
@@ -293,20 +343,20 @@ def plot_top_equipment_risks(equip_sev: pd.DataFrame, overall_fatal_rate: float,
 
     fig, ax = plt.subplots(figsize=(10.5, 6.2))
     colors = [
-        PINK_BRIGHT if r >= overall_fatal_rate else PINK_PRIMARY
+        SAFETY_ORANGE if r >= overall_fatal_rate else SLATE_BLUE
         for r in df_plot["fatality_rate_pct"]
     ]
     bars = ax.barh(y_pos, df_plot["fatality_rate_pct"], color=colors, height=0.62)
 
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(labels, fontsize=9)
+    ax.set_yticklabels(labels, fontsize=9.5, color=TEXT_PRIMARY)
     add_top_mean_annotation(ax, overall_fatal_rate, len(df_plot), f"Dataset Mean ({overall_fatal_rate:.1f}%)")
 
-    ax.xaxis.grid(True, alpha=0.5)
+    ax.xaxis.grid(True, alpha=0.85)
     ax.set_axisbelow(True)
-    ax.set_xlim(0, 118)
+    ax.set_xlim(0, 122)
     ax.xaxis.set_major_formatter(mtick.PercentFormatter())
-    ax.set_xlabel("Fatality Rate (%)", fontsize=10, labelpad=8)
+    ax.set_xlabel("Fatality Rate (%)", fontsize=10, fontweight="bold", labelpad=8)
     ax.set_title(
         "Top Equipment Risks by Fatality Rate (min. 15 incidents, excl. 'None')",
         fontsize=12.5,
@@ -318,18 +368,18 @@ def plot_top_equipment_risks(equip_sev: pd.DataFrame, overall_fatal_rate: float,
     for bar, (_, row) in zip(bars, df_plot.iterrows()):
         rate = bar.get_width()
         ax.text(
-            rate + 1.4,
+            rate + 1.5,
             bar.get_y() + bar.get_height() / 2,
             f"{rate:.1f}%  [{int(row['fatal'])}/{int(row['total'])}]",
             va="center",
             ha="left",
             fontsize=8.5,
+            fontweight="bold",
             color=TEXT_PRIMARY,
         )
 
     plt.tight_layout()
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
-    plt.close(fig)
+    save_editorial_figure(fig, out_path)
 
 
 def summarize_activity_cause_pairs(df: pd.DataFrame, min_count: int = 15) -> pd.DataFrame:
@@ -368,18 +418,18 @@ def plot_activity_cause_risks(
     labels = [truncate_label(f"{r['activity']}  |  {r['cause']}", 48) for _, r in df_plot.iterrows()]
 
     fig, ax = plt.subplots(figsize=(11.5, 6.4))
-    ax.barh(y_pos, df_plot["fatality_rate_pct"], color=PINK_BRIGHT, height=0.62, label="Fatal (%)")
+    ax.barh(y_pos, df_plot["fatality_rate_pct"], color=SAFETY_ORANGE, height=0.62, label="Fatal (%)")
     ax.barh(
         y_pos,
         df_plot["hospitalization_rate_pct"],
         left=df_plot["fatality_rate_pct"],
-        color=PINK_SOFT,
+        color=TEAL,
         height=0.62,
         label="Nonfatal Hospitalized (%)",
     )
 
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(labels, fontsize=9)
+    ax.set_yticklabels(labels, fontsize=9.5, color=TEXT_PRIMARY)
     add_top_mean_annotation(
         ax,
         overall_fh_rate,
@@ -387,11 +437,11 @@ def plot_activity_cause_risks(
         f"Mean Fatal+Hosp ({overall_fh_rate:.1f}%)",
     )
 
-    ax.xaxis.grid(True, alpha=0.5)
+    ax.xaxis.grid(True, alpha=0.85)
     ax.set_axisbelow(True)
-    ax.set_xlim(0, 135)
+    ax.set_xlim(0, 136)
     ax.xaxis.set_major_formatter(mtick.PercentFormatter())
-    ax.set_xlabel("Share Ending in Death or Hospitalization (%)", fontsize=10, labelpad=8)
+    ax.set_xlabel("Share Ending in Death or Hospitalization (%)", fontsize=10, fontweight="bold", labelpad=8)
     ax.set_title(
         "Top Activity–Cause Pairs Ending in Death or Hospitalization (min. 15 incidents)",
         fontsize=12.5,
@@ -404,24 +454,24 @@ def plot_activity_cause_risks(
         loc="lower left",
         bbox_to_anchor=(0.0, 1.01),
         ncol=2,
-        fontsize=9,
+        fontsize=9.5,
     )
 
     for idx, row in df_plot.iterrows():
         combined = float(row["fatal_or_hosp_rate_pct"])
         ax.text(
-            combined + 1.4,
+            combined + 1.5,
             idx,
             f"{combined:.1f}% (fatal {row['fatality_rate_pct']:.1f}%, n={int(row['total'])})",
             va="center",
             ha="left",
-            fontsize=8.2,
+            fontsize=8.5,
+            fontweight="bold",
             color=TEXT_PRIMARY,
         )
 
     plt.tight_layout()
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
-    plt.close(fig)
+    save_editorial_figure(fig, out_path)
 
 
 def print_exposure_bias_insights(
@@ -481,12 +531,15 @@ def main() -> None:
     print(f"Loaded {input_path}: {len(df):,} rows (Overall fatality rate: {overall_fatal_rate:.1f}%)")
     print(f"Unique normalized causes: {df['cause'].nunique():,} | Unique normalized equipment: {df['equipment'].nunique():,}")
 
+    cause_std_freq = summarize_frequency(df["cause_std"], top_n=8)
     cause_freq = summarize_frequency(df["cause"], top_n=15)
     activity_freq = summarize_frequency(df["activity"], top_n=15)
     equipment_freq = summarize_frequency(df["equipment"], top_n=15)
     control_freq = summarize_frequency(df["missing_control"], top_n=15)
 
-    print("\n=== Top 15 Causes ===")
+    print("\n=== Canonical 8-Class Cause Distribution ===")
+    print(cause_std_freq.to_string())
+    print("\n=== Top 15 Raw Normalized Causes ===")
     print(cause_freq.to_string())
     print("\n=== Top 15 Activities ===")
     print(activity_freq.to_string())
@@ -495,10 +548,7 @@ def main() -> None:
     print("\n=== Top 15 Missing Controls ===")
     print(control_freq.to_string())
 
-    cause_sev = summarize_fatality_by(df, "cause", min_count=1)
-    top15_cause_sev = cause_sev.sort_values("total", ascending=False).head(15).sort_values(
-        ["fatality_rate_pct", "total"], ascending=[False, False]
-    )
+    cause_std_sev = summarize_fatality_by(df, "cause_std", min_count=1)
     equip_sev = summarize_fatality_by(df, "equipment", min_count=15)
     pair_sev = summarize_activity_cause_pairs(df, min_count=15)
 
@@ -507,21 +557,21 @@ def main() -> None:
     pair_sev.to_csv(pair_out_path, index=False)
 
     overall_fh_rate = df["is_fatal_or_hosp"].mean() * 100
-    print("\n=== Fatality Rate by Top 15 Causes (by volume) ===")
-    print(top15_cause_sev.to_string())
+    print("\n=== Fatality Rate by Canonical Cause ===")
+    print(cause_std_sev.to_string())
     print("\n=== Fatality Rate by Equipment (n >= 15) ===")
     print(equip_sev.to_string())
     print(f"\n=== Top 15 (Activity, Cause) Pairs by Death / Hospitalization Rate (n >= 15, saved to {pair_out_path}) ===")
     print(pair_sev.head(15).to_string(index=False))
 
-    configure_dark_pastel_style()
-    plot_cause_distribution(cause_freq, charts_dir / "cause_distribution.png")
-    plot_severity_by_cause(cause_sev, overall_fatal_rate, charts_dir / "severity_by_cause.png")
+    configure_editorial_light_style()
+    plot_cause_distribution(cause_std_freq, charts_dir / "cause_distribution.png")
+    plot_severity_by_cause(cause_std_sev, overall_fatal_rate, charts_dir / "severity_by_cause.png")
     plot_top_equipment_risks(equip_sev, overall_fatal_rate, charts_dir / "top_equipment_risks.png")
     plot_activity_cause_risks(pair_sev, overall_fh_rate, charts_dir / "activity_cause_risks.png")
 
     print(f"\nSaved charts to {charts_dir}/")
-    print_exposure_bias_insights(df, cause_sev, equip_sev)
+    print_exposure_bias_insights(df, cause_std_sev, equip_sev)
 
 
 if __name__ == "__main__":
